@@ -56,6 +56,13 @@ jobs:
           cache-from: type=registry,ref=${{ secrets.DOCKER_USERNAME }}/spring-boot-app:buildcache
           cache-to: type=registry,ref=${{ secrets.DOCKER_USERNAME }}/spring-boot-app:buildcache,mode=max
           
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+            image-ref: ${{ secrets.DOCKER_USERNAME }}/spring-boot-app-name:latest
+            format: 'sarif'
+            output: 'trivy-results.sarif'
+
       # Step 9: Deploy to EC2
       - name: Deploy to EC2
         uses: appleboy/ssh-action@v1.0.0
