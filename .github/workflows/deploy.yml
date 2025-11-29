@@ -60,7 +60,7 @@ jobs:
       - name: Run Trivy vulnerability scanner
         uses: aquasecurity/trivy-action@master
         with:
-            image-ref: ${{ secrets.DOCKER_USERNAME }}/spring-boot-app-name:latest
+            image-ref: ${{ secrets.DOCKER_USERNAME }}/spring-boot-app:latest
             format: 'sarif'
             output: 'trivy-results.sarif'
 
